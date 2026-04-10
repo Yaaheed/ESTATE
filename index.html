@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumière Estate — Premier luxury real estate. Find your dream property with the world's most exclusive listings." />
+  <meta name="keywords" content="luxury real estate, premium properties, buy sell rent, villas, apartments, investment" />
+  <meta name="author" content="Lumière Estate" />
+  <meta property="og:title" content="Lumière Estate — Luxury Real Estate" />
+  <meta property="og:description" content="Discover the world's most exclusive properties." />
+  <meta property="og:type" content="website" />
+  <title>Lumière Estate — Luxury Real Estate</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0a0a'/><text x='50%' y='58%' font-size='20' text-anchor='middle' dominant-baseline='middle' fill='%23c9a84c' font-family='serif'>L</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════ LOADER ══════════════════ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">L</div>
+      <div class="loader-text">LUMIÈRE ESTATE</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ SCROLL PROGRESS ══════════════════ -->
+  <div id="scroll-progress"></div>
+
+  <!-- ══════════════════ NAVIGATION ══════════════════ -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon">L</div>
+        <div class="logo-text">
+          <span class="logo-name">LUMIÈRE</span>
+          <span class="logo-sub">ESTATE</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#properties" class="nav-link">Properties</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#showcase" class="nav-link">Featured</a></li>
+        <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-icon">◐</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HERO ══════════════════ -->
+  <section id="home" class="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&q=80" alt="Luxury Property" loading="eager" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Premium Real Estate</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-heading">
+        <span class="hero-line">Find Your</span>
+        <span class="hero-line hero-gold">Dream Property</span>
+      </h1>
+      <p class="hero-sub">Curated luxury residences, villas, and commercial spaces across the world's most coveted locations.</p>
+      <div class="hero-cta">
+        <a href="#properties" class="btn btn-gold">Browse Properties</a>
+        <a href="#contact" class="btn btn-outline">Contact Agent</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-n">500+</span><span class="stat-l">Properties</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><span class="stat-n">98%</span><span class="stat-l">Satisfaction</span></div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat"><span class="stat-n">25yr</span><span class="stat-l">Experience</span></div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span class="scroll-text">Scroll</span>
+      <div class="scroll-line"><div class="scroll-dot"></div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PROPERTIES ══════════════════ -->
+  <section id="properties" class="properties-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Collection</span>
+        <h2 class="section-title">Featured <em>Properties</em></h2>
+        <p class="section-desc">Handpicked residences that define the pinnacle of architectural excellence.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="apartment">Apartment</button>
+        <button class="filter-btn" data-filter="villa">Villa</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="land">Land</button>
+      </div>
+
+      <div class="properties-grid" id="properties-grid">
+
+        <div class="property-card" data-category="villa">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" alt="Villa Paradiso" loading="lazy" class="card-img" />
+            <div class="card-badge">Featured</div>
+            <div class="card-overlay">
+              <button class="card-view-btn" onclick="openModal('Villa Paradiso','https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200&q=80','$4,200,000','Malibu, CA','6 Beds · 5 Baths · 8,200 sqft')">View Details</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-price">$4,200,000</div>
+            <h3 class="card-title">Villa Paradiso</h3>
+            <p class="card-location">📍 Malibu, California</p>
+            <div class="card-meta">
+              <span>🛏 6 Beds</span>
+              <span>🚿 5 Baths</span>
+              <span>📐 8,200 sqft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-category="apartment">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" alt="Sky Penthouse" loading="lazy" class="card-img" />
+            <div class="card-badge new">New</div>
+            <div class="card-overlay">
+              <button class="card-view-btn" onclick="openModal('Sky Penthouse','https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&q=80','$2,800,000','Manhattan, NY','4 Beds · 4 Baths · 4,500 sqft')">View Details</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-price">$2,800,000</div>
+            <h3 class="card-title">Sky Penthouse</h3>
+            <p class="card-location">📍 Manhattan, New York</p>
+            <div class="card-meta">
+              <span>🛏 4 Beds</span>
+              <span>🚿 4 Baths</span>
+              <span>📐 4,500 sqft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-category="villa">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Coastal Haven" loading="lazy" class="card-img" />
+            <div class="card-overlay">
+              <button class="card-view-btn" onclick="openModal('Coastal Haven','https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80','$5,600,000','Miami Beach, FL','7 Beds · 6 Baths · 10,000 sqft')">View Details</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-price">$5,600,000</div>
+            <h3 class="card-title">Coastal Haven</h3>
+            <p class="card-location">📍 Miami Beach, Florida</p>
+            <div class="card-meta">
+              <span>🛏 7 Beds</span>
+              <span>🚿 6 Baths</span>
+              <span>📐 10,000 sqft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-category="apartment">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="Azure Residences" loading="lazy" class="card-img" />
+            <div class="card-overlay">
+              <button class="card-view-btn" onclick="openModal('Azure Residences','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80','$1,950,000','Beverly Hills, CA','3 Beds · 3 Baths · 3,200 sqft')">View Details</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-price">$1,950,000</div>
+            <h3 class="card-title">Azure Residences</h3>
+            <p class="card-location">📍 Beverly Hills, CA</p>
+            <div class="card-meta">
+              <span>🛏 3 Beds</span>
+              <span>🚿 3 Baths</span>
+              <span>📐 3,200 sqft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-category="commercial">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Meridian Tower" loading="lazy" class="card-img" />
+            <div class="card-badge">Commercial</div>
+            <div class="card-overlay">
+              <button class="card-view-btn" onclick="openModal('Meridian Tower','https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80','$12,000,000','Chicago, IL','50,000 sqft Office Space')">View Details</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-price">$12,000,000</div>
+            <h3 class="card-title">Meridian Tower</h3>
+            <p class="card-location">📍 Chicago, Illinois</p>
+            <div class="card-meta">
+              <span>🏢 Commercial</span>
+              <span>📐 50,000 sqft</span>
+              <span>⭐ Grade A</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="property-card" data-category="land">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80" alt="Elysian Acres" loading="lazy" class="card-img" />
+            <div class="card-overlay">
+              <button class="card-view-btn" onclick="openModal('Elysian Acres','https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80','$890,000','Napa Valley, CA','45 Acres Premium Land')">View Details</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-price">$890,000</div>
+            <h3 class="card-title">Elysian Acres</h3>
+            <p class="card-location">📍 Napa Valley, CA</p>
+            <div class="card-meta">
+              <span>🌿 Land</span>
+              <span>📐 45 Acres</span>
+              <span>🏔 Hillside</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ ABOUT ══════════════════ -->
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="about-media">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80" alt="About Lumière" loading="lazy" class="about-img" />
+        </div>
+        <div class="about-img-sm">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&q=80" alt="Interior" loading="lazy" />
+        </div>
+        <div class="about-badge-float">
+          <span class="float-num">25</span>
+          <span class="float-txt">Years<br>Excellence</span>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="section-tag">Our Story</span>
+        <h2 class="section-title">Redefining <em>Luxury Living</em></h2>
+        <p class="about-p">Lumière Estate has been at the forefront of premium real estate for over two decades. We believe every home tells a story—and we dedicate ourselves to finding the perfect narrative for each of our clients.</p>
+        <p class="about-p">Our mission is to deliver uncompromising quality, transparent guidance, and lifelong relationships. Our vision is a world where every client finds a property that truly feels like home.</p>
+
+        <div class="counters-row">
+          <div class="counter-item">
+            <span class="counter-num" data-target="25">0</span>
+            <span class="counter-suffix">+</span>
+            <span class="counter-label">Years Experience</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-num" data-target="1200">0</span>
+            <span class="counter-suffix">+</span>
+            <span class="counter-label">Properties Sold</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-num" data-target="980">0</span>
+            <span class="counter-suffix">+</span>
+            <span class="counter-label">Happy Clients</span>
+          </div>
+          <div class="counter-item">
+            <span class="counter-num" data-target="42">0</span>
+            <span class="counter-suffix"></span>
+            <span class="counter-label">Awards Won</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ SERVICES ══════════════════ -->
+  <section id="services" class="services-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">Our <em>Services</em></h2>
+        <p class="section-desc">End-to-end real estate solutions tailored to your ambitions.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <h3>Buy Property</h3>
+          <p>Navigate the buying journey with expert counsel, market insight, and exclusive listings curated just for you.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💰</div>
+          <h3>Sell Property</h3>
+          <p>Maximize your property's value with our strategic marketing, professional staging, and global buyer network.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔑</div>
+          <h3>Rent Property</h3>
+          <p>Find the perfect lease from our curated rental portfolio or list your property to attract premium tenants.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚙️</div>
+          <h3>Property Management</h3>
+          <p>Full-service management—from maintenance coordination to tenant relations—so you can invest without stress.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📈</div>
+          <h3>Investment Consulting</h3>
+          <p>Data-driven investment strategies, portfolio analysis, and market forecasting to grow your real estate wealth.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌍</div>
+          <h3>Global Relocation</h3>
+          <p>Seamless international moves with our worldwide partner network and concierge relocation services.</p>
+          <a href="#contact" class="service-link">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ 3D SHOWCASE ══════════════════ -->
+  <section id="showcase" class="showcase-section">
+    <canvas id="showcase-canvas"></canvas>
+    <div class="showcase-content">
+      <span class="section-tag light">3D Experience</span>
+      <h2 class="section-title light">Interactive <em>Property Tour</em></h2>
+      <p class="showcase-desc">Move your mouse to explore. Experience architecture from every angle before you visit.</p>
+      <a href="#contact" class="btn btn-gold">Schedule a Viewing</a>
+    </div>
+    <div class="showcase-hint">← Move mouse to rotate →</div>
+  </section>
+
+  <!-- ══════════════════ FEATURED LISTING ══════════════════ -->
+  <section id="featured" class="featured-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Spotlight</span>
+        <h2 class="section-title">Property of <em>the Month</em></h2>
+      </div>
+      <div class="featured-showcase">
+        <div class="featured-gallery">
+          <div class="featured-main-img" id="featured-main">
+            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=80" alt="Featured Property" loading="lazy" />
+          </div>
+          <div class="featured-thumbs">
+            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=300&q=80" class="thumb active" alt="View 1" loading="lazy" onclick="switchFeatured(this,'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=80')" />
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=300&q=80" class="thumb" alt="View 2" loading="lazy" onclick="switchFeatured(this,'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900&q=80')" />
+            <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=300&q=80" class="thumb" alt="View 3" loading="lazy" onclick="switchFeatured(this,'https://images.unsplash.com/photo-1600210492493-0946911123ea?w=900&q=80')" />
+            <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?w=300&q=80" class="thumb" alt="View 4" loading="lazy" onclick="switchFeatured(this,'https://images.unsplash.com/photo-1615873968403-89e068629265?w=900&q=80')" />
+          </div>
+        </div>
+        <div class="featured-details">
+          <div class="featured-badge">Property of the Month</div>
+          <h3 class="featured-title">The Grandeur Estate</h3>
+          <p class="featured-loc">📍 Palm Beach, Florida</p>
+          <p class="featured-desc">An architectural masterpiece set on 3 private acres of pristine waterfront. Every detail was crafted to perfection—from the soaring ceilings to the custom Italian marble floors. This is not just a home; it is a legacy.</p>
+          <div class="featured-specs">
+            <div class="spec"><span class="spec-v">8</span><span class="spec-l">Bedrooms</span></div>
+            <div class="spec"><span class="spec-v">9</span><span class="spec-l">Bathrooms</span></div>
+            <div class="spec"><span class="spec-v">14,500</span><span class="spec-l">Sq Ft</span></div>
+            <div class="spec"><span class="spec-v">3</span><span class="spec-l">Acres</span></div>
+          </div>
+          <div class="featured-price">$18,500,000</div>
+          <a href="#contact" class="btn btn-gold">Request Private Showing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ TESTIMONIALS ══════════════════ -->
+  <section id="testimonials" class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Client Stories</span>
+        <h2 class="section-title">What Our <em>Clients Say</em></h2>
+      </div>
+      <div class="testimonials-carousel" id="testimonials-carousel">
+        <div class="testi-track" id="testi-track">
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Lumière Estate made the impossible possible. They found us our dream waterfront home in just three weeks. The team's expertise and dedication is truly unmatched."</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5bc?w=80&q=80" alt="Sarah M." loading="lazy" class="testi-avatar" />
+              <div>
+                <strong>Sarah Mitchell</strong>
+                <span>Private Investor, New York</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"The professionalism and market knowledge displayed by the Lumière team surpassed all expectations. Our property sold at 15% above asking price."</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="James R." loading="lazy" class="testi-avatar" />
+              <div>
+                <strong>James Rodriguez</strong>
+                <span>CEO, Rodriguez Capital</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"Relocating internationally was daunting, but Lumière's global network ensured we had a stunning home waiting for us. Exceptional service from start to finish."</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="Emily C." loading="lazy" class="testi-avatar" />
+              <div>
+                <strong>Emily Chen</strong>
+                <span>Architect, Singapore</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-text">"I've worked with many real estate firms over 20 years, and Lumière stands in a class of their own. White-glove service, deep market expertise, flawless execution."</p>
+            <div class="testi-author">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80" alt="David K." loading="lazy" class="testi-avatar" />
+              <div>
+                <strong>David Keller</strong>
+                <span>Portfolio Manager, London</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="testi-controls">
+          <button class="testi-btn" id="testi-prev">‹</button>
+          <div class="testi-dots" id="testi-dots"></div>
+          <button class="testi-btn" id="testi-next">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ CONTACT ══════════════════ -->
+  <section id="contact" class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Let's Find Your <em>Perfect Property</em></h2>
+        <p class="contact-desc">Our team of luxury real estate specialists is ready to guide you to your ideal investment or dream home.</p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="ci-icon">📍</span>
+            <div><strong>Office</strong><p>One Lumière Plaza, 5th Avenue,<br>New York, NY 10019</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">📞</span>
+            <div><strong>Phone</strong><p>+1 (800) 586-4327</p></div>
+          </div>
+          <div class="contact-item">
+            <span class="ci-icon">✉️</span>
+            <div><strong>Email</strong><p>hello@lumiereestate.com</p></div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">IG</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">IN</a>
+          <a href="#" class="social-link" aria-label="Facebook">FB</a>
+          <a href="#" class="social-link" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="John Doe" required />
+              <span class="form-error" id="name-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="john@email.com" required />
+              <span class="form-error" id="email-error"></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+          </div>
+          <div class="form-group">
+            <label for="interest">I'm Interested In</label>
+            <select id="interest" name="interest">
+              <option>Buying a Property</option>
+              <option>Selling a Property</option>
+              <option>Renting a Property</option>
+              <option>Investment Consulting</option>
+              <option>Property Management</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us about your dream property..." required></textarea>
+            <span class="form-error" id="message-error"></span>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full" id="submit-btn">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-loader" style="display:none">Sending…</span>
+          </button>
+          <p class="form-success" id="form-success"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Map embed -->
+    <div class="map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.2412648718453!2d-73.98784368461583!3d40.75773597932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1619826381211!5m2!1sen!2sus"
+        allowfullscreen="" loading="lazy" title="Lumière Estate Office Location"></iframe>
+    </div>
+  </section>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="footer">
+    <div class="footer-newsletter">
+      <div class="container newsletter-inner">
+        <div>
+          <h3>Stay in the Know</h3>
+          <p>Subscribe for exclusive listings and market insights.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+          <input type="email" placeholder="Your email address" required />
+          <button type="submit" class="btn btn-gold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-icon">L</div>
+            <div class="logo-text"><span class="logo-name">LUMIÈRE</span><span class="logo-sub">ESTATE</span></div>
+          </div>
+          <p class="footer-tagline">Crafting legacies through exceptional real estate since 1999.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">IG</a>
+            <a href="#" class="social-link" aria-label="LinkedIn">IN</a>
+            <a href="#" class="social-link" aria-label="Facebook">FB</a>
+            <a href="#" class="social-link" aria-label="Twitter">TW</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Properties</h4>
+          <ul>
+            <li><a href="#properties">Luxury Villas</a></li>
+            <li><a href="#properties">Penthouses</a></li>
+            <li><a href="#properties">Commercial</a></li>
+            <li><a href="#properties">Land & Estates</a></li>
+            <li><a href="#properties">New Developments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Careers</a></li>
+            <li><a href="#contact">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>5th Avenue, New York</li>
+            <li>+1 (800) 586-4327</li>
+            <li>hello@lumiereestate.com</li>
+            <li>Mon–Sat: 9AM – 7PM</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2025 Lumière Estate. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════ BACK TO TOP ══════════════════ -->
+  <button id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- ══════════════════ STICKY CTA ══════════════════ -->
+  <div class="sticky-cta" id="sticky-cta">
+    <span>Ready to find your dream property?</span>
+    <a href="#contact" class="btn btn-gold btn-sm">Talk to an Agent</a>
+  </div>
+
+  <!-- ══════════════════ MODAL ══════════════════ -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="modal-img" src="" alt="" class="modal-img" />
+      <div class="modal-info">
+        <h3 id="modal-title"></h3>
+        <p id="modal-price" class="modal-price"></p>
+        <p id="modal-meta"></p>
+        <a href="#contact" class="btn btn-gold" onclick="closeModal()">Enquire Now</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
